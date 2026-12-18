@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BanglaConcert Client
+
+A Next.js web application for discovering, managing, and booking live Bangla concerts. Built with Next.js App Router, Tailwind CSS, Better Auth, and MongoDB, and integrated with a backend REST API for concert and ticket booking management.
+
+## Features
+
+- **Concert Discovery**: Browse upcoming, ongoing, and completed concerts with event dates, times, categories, and ticket pricing in BDT (৳).
+- **Concert Details & Management**: View full event details, edit concert information, or delete concerts from the concert detail view.
+- **Add Concerts**: Create new concert listings using authenticated JWT bearer requests.
+- **Ticket Booking**: Reserve tickets on a concert's detail page when signed in, and view your personal bookings on a protected bookings page.
+- **Authentication**: Email and password sign-up/sign-in powered by Better Auth with MongoDB persistence, JWT plugin support, and route protection (`src/proxy.ts`).
+
+## Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org) (App Router, React Compiler, Turbopack)
+- **Language**: [TypeScript](https://www.typescriptlang.org)
+- **UI & Styling**: [React 19](https://react.dev), [Tailwind CSS v4](https://tailwindcss.com), [HeroUI](https://www.heroui.com), [Lucide React](https://lucide.dev), [Gravity UI Icons](https://gravity-ui.com/icons)
+- **Authentication**: [Better Auth](https://www.better-auth.com) (`emailAndPassword` + `jwt` plugin)
+- **Database (Auth)**: [MongoDB](https://www.mongodb.com) via `mongodb` & `@better-auth/mongo-adapter`
+
+## Prerequisites
+
+Before running this project locally, make sure you have:
+
+1. **Node.js** (v20 or later recommended) and a package manager (`npm`, `pnpm`, `yarn`, or `bun`).
+2. **MongoDB** database instance (local or MongoDB Atlas) for Better Auth (`bangla-concert` database).
+3. **Backend API Server** running on `http://localhost:5000` with the following endpoints:
+   - `GET /concert` — List all concerts
+   - `POST /concert` — Create a concert (expects `Authorization: Bearer <token>`)
+   - `GET /concert/:id` — Get concert details by ID (expects `Authorization: Bearer <token>`)
+   - `PATCH /concert/:id` — Update a concert
+   - `DELETE /concert/:id` — Delete a concert
+   - `POST /booking` — Create a ticket booking
+   - `GET /booking/:email` — Get bookings for a user by email
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mosammotarifa/bangla-concert-client.git
+cd bangla-concert-client
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+# or
+pnpm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the root directory and add the following variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+BETTER_AUTH_SECRET=your_better_auth_secret
+BETTER_AUTH_URL=http://localhost:3000
+```
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the Next.js development server |
+| `npm run build` | Builds the application for production |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Runs ESLint across the project |
 
-## Learn More
+## Routes Overview
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Description |
+| --- | --- |
+| `/` | Landing page with banner, feature highlights, and call-to-action |
+| `/all-bands` | Browse all listed concerts |
+| `/all-bands/[id]` | Concert details, ticket reservation, edit modal, and delete action |
+| `/add-concert` | Form to create a new concert |
+| `/your-booking` | Protected page displaying the signed-in user's bookings |
+| `/sign-in` | User sign-in page |
+| `/sign-up` | User registration page |
+| `/api/auth/[...all]` | Better Auth API route handler |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── add-concert/        # Create concert page
+│   ├── all-bands/          # Concert listing and dynamic [id] detail page
+│   ├── api/auth/[...all]/  # Better Auth handler
+│   ├── sign-in/            # Sign-in page
+│   ├── sign-up/            # Sign-up page
+│   ├── your-booking/       # User bookings page
+│   ├── globals.css         # Global styles
+│   ├── layout.tsx          # Root layout with Navbar and Footer
+│   └── page.tsx            # Home page
+├── component/
+│   ├── booking/            # Booking form, edit/delete concert actions, user bookings
+│   ├── concert/            # All concerts grid view
+│   ├── homepage/           # Banner, WhyChooseUs, CTA, AllBands
+│   └── shared/             # Navbar and Footer
+├── lib/
+│   ├── action.ts           # Backend API fetch helpers
+│   ├── auth-client.ts      # Better Auth React client & JWT client
+│   └── auth.ts             # Better Auth server configuration with MongoDB adapter
+├── proxy.ts                # Auth check redirecting unauthenticated users from /your-booking
+└── type.ts                 # Shared TypeScript types (Concert, NewConcert, IBookingInfo)
+```

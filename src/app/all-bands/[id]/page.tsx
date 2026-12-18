@@ -2,15 +2,17 @@ import Booking from "@/component/booking/Booking";
 import DeleteConcert from "@/component/booking/DeleteConcert";
 import EditBooking from "@/component/booking/EditBooking";
 import { GetConcertById } from "@/lib/action";
+import { auth } from "@/lib/auth";
+
 import {
   ArrowLeft,
   CalendarDays,
   Clock3,
   MapPin,
   Music2,
-  Pencil,
-  Trash2,
+ 
 } from "lucide-react";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,7 +22,11 @@ const ConcertDetailsPage = async ({
   params: Promise<{ id: string }>;
 }) => {
   const { id } = await params;
-  const concertdetail = await GetConcertById(id);
+  const jwtToken = await auth.api.getToken({
+    headers: await headers()
+  })
+  console.log(jwtToken?.token)
+  const concertdetail = await GetConcertById(id,jwtToken?.token);
   const formattedDate = new Date(
     `${concertdetail.date}T00:00:00`,
   ).toLocaleDateString("en-US", {

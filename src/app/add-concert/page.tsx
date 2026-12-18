@@ -1,6 +1,7 @@
 "use client";
 
 import { AddConcertData } from "@/lib/action";
+import { token } from "@/lib/auth-client";
 import { NewConcert } from "@/type";
 import {
   AlignLeft,
@@ -33,7 +34,12 @@ const AddConcert = () => {
       status: formData.get("status") as NewConcert["status"],
     };
     try {
-      const result = await AddConcertData(concertData);
+      const { data, error } = await token();
+      console.log(data, error);
+      if(error){
+        throw new Error("failed to get authention token")
+      }
+      const result = await AddConcertData(concertData, data.token);
       console.log(result);
     } catch (error) {
       console.error("faied toadd error", error);
