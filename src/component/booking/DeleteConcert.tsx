@@ -1,11 +1,12 @@
 'use client'
+import { API_BASE_URL } from "@/lib/config";
 import { Concert } from "@/type";
 import { Trash2 } from "lucide-react";
 import React from "react";
 
 const DeleteConcert =  ({ concertdetail }: { concertdetail: Concert }) => {const handleDelete= async()=>{
 
-    const res = await fetch( `http://localhost:5000/concert/${concertdetail._id}`, {
+    const res = await fetch( `${API_BASE_URL}/concert/${concertdetail._id}`, {
         method: "DELETE",  },
     );
     if(!res.ok){

@@ -4,6 +4,8 @@
 import AllConcert from '@/component/concert/AllConcert';
 import React from 'react';
 
+export const dynamic = "force-dynamic";
+
 const AllBandsPage = () => {
     return (
         <div>

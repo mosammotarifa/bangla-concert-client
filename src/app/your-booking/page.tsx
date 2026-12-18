@@ -1,4 +1,5 @@
 import { auth } from "@/lib/auth";
+import { API_BASE_URL } from "@/lib/config";
 import { IBookingInfo } from "@/type";
 import { CalendarDays, Mail, Music2, Ticket, UserRound } from "lucide-react";
 import { headers } from "next/headers";
@@ -9,7 +10,9 @@ const YourBooking = async () => {
     headers: await headers(),
   });
   const user = session?.user;
-  const res = await fetch(`http://localhost:5000/booking/${user?.email}`);
+  const res = await fetch(`${API_BASE_URL}/booking/${user?.email}`, {
+    cache: "no-store",
+  });
   const data: IBookingInfo[] = await res.json();
   console.log(data);
 

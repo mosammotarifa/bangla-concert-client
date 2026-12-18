@@ -1,12 +1,14 @@
+import { API_BASE_URL } from "@/lib/config";
+import { Concert } from "@/type";
 import Image from "next/image";
 import Link from "next/link";
 
 const AllConcert = async () => {
-  const res = await fetch("http://localhost:5000/concert");
+  const res = await fetch(`${API_BASE_URL}/concert`, { cache: "no-store" });
   if (!res.ok) {
     throw new Error("failed to all concert data");
   }
-  const data = await res.json();
+  const data: Concert[] = await res.json();
 
   return (
     <section className="min-h-screen bg-[#09090b] px-4 py-16 text-white sm:px-8 lg:px-16">
@@ -26,7 +28,7 @@ const AllConcert = async () => {
 
         {/* Concert Cards */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {data.map((concert: any) => (
+          {data.map((concert) => (
             <div
               key={concert._id}
               className="group overflow-hidden rounded-2xl border border-white/10 bg-[#18181b] shadow-xl transition duration-300 hover:-translate-y-2 hover:border-purple-500/50"

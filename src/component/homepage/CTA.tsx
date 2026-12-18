@@ -19,7 +19,7 @@ export default function CTA() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-6">
-              Don't Just Listen To Music.
+              Don&apos;t Just Listen To Music.
               <span className="block text-fuchsia-200">
                 Live The Experience!
               </span>

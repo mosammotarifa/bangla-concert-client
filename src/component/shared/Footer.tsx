@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Music2, MapPin, Mail, Phone, ArrowRight } from "lucide-react";
-import { LogoFacebook } from "@gravity-ui/icons";
 
 const quickLinks = [
   { name: "Home", href: "/" },

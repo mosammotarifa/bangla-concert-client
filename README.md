@@ -24,7 +24,7 @@ Before running this project locally, make sure you have:
 
 1. **Node.js** (v20 or later recommended) and a package manager (`npm`, `pnpm`, `yarn`, or `bun`).
 2. **MongoDB** database instance (local or MongoDB Atlas) for Better Auth (`bangla-concert` database).
-3. **Backend API Server** running on `http://localhost:5000` with the following endpoints:
+3. **Backend API Server** running (default `http://localhost:5000`, configurable via `NEXT_PUBLIC_API_URL`) with the following endpoints:
    - `GET /concert` — List all concerts
    - `POST /concert` — Create a concert (expects `Authorization: Bearer <token>`)
    - `GET /concert/:id` — Get concert details by ID (expects `Authorization: Bearer <token>`)
@@ -58,6 +58,8 @@ Create a `.env` file in the root directory and add the following variables:
 MONGODB_URI=your_mongodb_connection_string
 BETTER_AUTH_SECRET=your_better_auth_secret
 BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:5000
 ```
 
 ### 4. Run the development server
@@ -112,7 +114,8 @@ src/
 ├── lib/
 │   ├── action.ts           # Backend API fetch helpers
 │   ├── auth-client.ts      # Better Auth React client & JWT client
-│   └── auth.ts             # Better Auth server configuration with MongoDB adapter
+│   ├── auth.ts             # Better Auth server configuration with MongoDB adapter
+│   └── config.ts           # Shared API base URL configuration
 ├── proxy.ts                # Auth check redirecting unauthenticated users from /your-booking
 └── type.ts                 # Shared TypeScript types (Concert, NewConcert, IBookingInfo)
 ```

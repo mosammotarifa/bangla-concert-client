@@ -65,7 +65,7 @@ export default function WhyChooseUs() {
 
           <p className="text-gray-400 leading-7">
             We make discovering concerts and booking tickets easier, safer, and
-            more exciting. Here's why music lovers choose Bangla Concert.
+            more exciting. Here&apos;s why music lovers choose Bangla Concert.
           </p>
         </div>
 

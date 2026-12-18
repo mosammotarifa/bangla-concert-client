@@ -125,14 +125,14 @@ const SignInPage = () => {
             </button>
 
             <button className="flex items-center justify-center gap-2 py-3 rounded-lg border border-white/10 text-white text-sm font-medium hover:bg-white/5 transition">
-              <LogoGithub size={19} />
+              <LogoGithub width={19} height={19} />
               GitHub
             </button>
           </div>
 
           {/* Sign In Link */}
           <p className="text-center text-sm text-gray-400 mt-7">
-            haven't an account?
+            haven&apos;t an account?
             <Link
               href="/sign-up"
               className="text-pink-400 font-semibold hover:text-pink-300 transition"

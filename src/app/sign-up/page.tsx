@@ -225,7 +225,7 @@ const SignUpPage = () => {
               type="button"
               className="flex items-center justify-center gap-2 py-3 px-2 rounded-lg border border-white/10 text-white text-xs sm:text-sm font-medium hover:bg-white/5 transition"
             >
-              <LogoGithub size={19} />
+              <LogoGithub width={19} height={19} />
               GitHub
             </button>
           </div>
